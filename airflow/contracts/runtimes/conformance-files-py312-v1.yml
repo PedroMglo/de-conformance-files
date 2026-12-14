@@ -2,12 +2,13 @@ contract_version: 1
 runtime:
   id: conformance-files-py312-v1
   type: docker
-  image: sha256:72157a7f5c68c8968b8febe12de4ec9d350d22b682550dfa8f3dfee6e8fa3815
+  image: sha256:b5b70669f8b0249b99c2d43232ae16ffa2f258fb4235956918230f116b4810e4
   dependencies_file: airflow/requirements.lock
 request:
   project_id: conformance-files
   required_by:
   - conformance-files.synthetic.materialize
-  justification: Executar exclusivamente a conformidade sintética num runtime imutável
-    auditado, sem Ray, uv ou Docker CLI. Mantém os locks e versões das dependências
-    utilizadas; a admissão e os recursos de produção exigem aprovação separada.
+  justification: Executar a conformidade sintética com Airflow e dbt oficiais num
+    runtime imutável auditado, sem instalar dlt ou orjson, que este projeto não usa.
+    Mantém o lock e as versões dbt existentes; a promoção e os recursos de produção
+    exigem aprovação separada, sem acesso a dados reais.
