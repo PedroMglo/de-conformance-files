@@ -1,0 +1,20 @@
+version: 2
+models:
+- name: stg_observations
+  description: 'Grão: um id sintético; tipos e campos estáveis.'
+  columns:
+  - name: id
+    data_tests:
+    - unique
+    - not_null
+- name: int_observations
+  description: 'Grão: um id; duplicação aritmética para prova de transformações.'
+- name: observation_totals
+  description: 'Grão: uma linha de totais da fixture sintética.'
+  columns:
+  - name: observation_count
+    data_tests:
+    - not_null
+  - name: doubled_total
+    data_tests:
+    - not_null

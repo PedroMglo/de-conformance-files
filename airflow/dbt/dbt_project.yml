@@ -1,0 +1,28 @@
+name: conformance_files
+version: 1.0.0
+config-version: 2
+profile: conformance_files
+model-paths:
+- models
+seed-paths:
+- seeds
+test-paths:
+- tests
+analysis-paths:
+- analyses
+macro-paths:
+- macros
+snapshot-paths:
+- snapshots
+models:
+  conformance_files:
+    staging:
+      +schema: staging
+    intermediate:
+      +schema: intermediate
+    marts:
+      +schema: marts
+      +materialized: table
+seeds:
+  conformance_files:
+    +schema: raw

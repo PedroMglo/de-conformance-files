@@ -1,0 +1,12 @@
+contract_version: 1
+runtime:
+  id: conformance-files-py312-v1
+  type: docker
+  image: sha256:2d2f3e7b37af7eaf7a5c2e024b01c012a2f058de88afa597fe2e51c2d256f579
+  dependencies_file: airflow/requirements.lock
+request:
+  project_id: conformance-files
+  required_by:
+  - conformance-files.synthetic.materialize
+  justification: Executar bibliotecas oficiais num ambiente imutável, com locks e
+    auditoria publicados; sem instalações durante as tasks.

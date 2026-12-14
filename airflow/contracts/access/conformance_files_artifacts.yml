@@ -1,0 +1,15 @@
+contract_version: 1
+access:
+  id: conformance_files_artifacts
+  type: volume
+  host: null
+  port: null
+  protocol: null
+  volume: conformance_files_artifacts
+  mount_path: /opt/airflow/artifacts/conformance-files
+  mode: rw
+request:
+  project_id: conformance-files
+  required_by:
+  - conformance-files.synthetic.materialize
+  justification: Persistir artefactos oficiais e evidências por execução.

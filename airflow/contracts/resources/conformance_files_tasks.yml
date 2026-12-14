@@ -1,0 +1,15 @@
+contract_version: 1
+resource:
+  id: conformance_files_tasks
+  cpu: null
+  memory_mb: null
+  gpu_count: null
+  pool: conformance_files_tasks
+  pool_slots: 1
+  max_concurrent_tasks: 1
+request:
+  project_id: conformance-files
+  required_by:
+  - conformance-files.synthetic.materialize
+  justification: Serializar operações sintéticas deste consumidor e proteger a identidade
+    do estado incremental.

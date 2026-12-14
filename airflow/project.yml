@@ -1,0 +1,22 @@
+contract_version: '1.0'
+project_id: conformance-files
+name: de-conformance-files
+description: Consumidor sintético e determinístico para conformidade da plataforma;
+  sem dados reais.
+ownership:
+  owner: PedroMglo
+  repository: PedroMglo/de-conformance-files
+components:
+- airflow
+- dbt
+- openlineage
+environment: null
+criticality: low
+resources:
+  runtime: conformance-files-py312-v1
+  connections:
+  - conformance_files_dbt
+  pools:
+  - conformance_files_tasks
+  state_mib: 0
+  artifact_retention_days: 14
