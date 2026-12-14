@@ -22,7 +22,7 @@ PARENT = ('{{ macros.OpenLineageProviderPlugin.lineage_job_namespace() }}',
      description='Consumidor sintético independente, sem dados reais.',
      doc_md='Opt-in obrigatório. dbt gere as dependências SQL; qualidade precede publicação.',
      tags=['project:'+PROJECT,'domain:synthetic','type:conformance','criticality:low'],
-     params={'execute_conformance':Param(False,type='boolean'),'batch':Param(1,type='integer',minimum=1,maximum=3)})
+     params={'execute_conformance':Param(False,type='boolean'),'hold_seconds':Param(0,type='integer',minimum=0,maximum=120),'batch':Param(1,type='integer',minimum=1,maximum=3)})
 def synthetic():
     @task
     def prepare_run():
