@@ -3,6 +3,7 @@ import json
 import logging
 import os
 import subprocess
+import time
 import uuid
 from pathlib import Path
 
@@ -22,7 +23,13 @@ def prepare():
     run_key=str(uuid.uuid5(uuid.NAMESPACE_URL,context['run_id']))
     artifacts=Path(runtime['artifact_root'])/run_key
     artifacts.mkdir(parents=True,exist_ok=True)
-    (artifacts/'execution.json').write_text(json.dumps({'project_id':PROJECT,'dag_id':context['dag'].dag_id,'run_id':context['run_id'],'synthetic':True,'environment':runtime['environment']}))
+    (artifacts/'execution.json').write_text(json.dumps({'project_id':PROJECT,'dag_id':context['dag'].dag_id,'run_id':context['run_id'],'synthetic':True,'environment':runtime['environment'],'code_marker':'files-rollout-v2'}))
+    hold=context['params'].get('hold_seconds',0)
+    if type(hold) is not int or not 0 <= hold <= 120:
+        raise ValueError('Bounded synthetic rollout window required')
+    if hold:
+        LOG.info('Synthetic continuity window: seconds=%d code_marker=files-rollout-v2',hold)
+        time.sleep(hold)
     return {'runtime':runtime,'artifacts':str(artifacts)}
 
 
