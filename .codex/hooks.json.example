@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "airflow-manager validate >&2 && printf '{}'",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
